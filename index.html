@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parashar AI — Vedic Intelligence</title>
+  <meta name="description" content="Textbook-grounded Vedic astrology, available on WhatsApp and by voice, 24/7.">
+  <meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1C1A17" media="(prefers-color-scheme: dark)">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://parashar.ai/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Parashar AI — Vedic Intelligence">
+  <meta property="og:description" content="Textbook-grounded Vedic astrology, available on WhatsApp and by voice, 24/7.">
+  <meta property="og:url" content="https://parashar.ai/">
+  <meta property="og:site_name" content="Parashar AI">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Parashar AI — Vedic Intelligence">
+  <meta name="twitter:description" content="Textbook-grounded Vedic astrology, available on WhatsApp and by voice, 24/7.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap"></noscript>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Parashar AI",
+    "url": "https://parashar.ai/",
+    "description": "Textbook-grounded Vedic astrology, available on WhatsApp and by voice, 24/7.",
+    "email": "hello@parashar.ai"
+  }
+  </script>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    [data-theme="light"] {
+      --bg: #FAFAF7;
+      --bg-alt: #F4F2ED;
+      --bg-card: #FFFFFF;
+      --text: #1F1C18;
+      --text-2: #4A443C;
+      --text-3: #6B6358;
+      --gold: #8B6F3F;
+      --gold-dim: rgba(139, 111, 63, 0.16);
+      --gold-faint: rgba(139, 111, 63, 0.08);
+      --border: rgba(0, 0, 0, 0.08);
+      --shadow: 0 1px 3px rgba(0,0,0,0.04);
+      --shadow-hover: 0 8px 40px rgba(0,0,0,0.06);
+      --nav-bg: rgba(250, 250, 247, 0.92);
+      --motif: rgba(139, 111, 63, 0.04);
+    }
+    [data-theme="dark"] {
+      --bg: #1C1A17;
+      --bg-alt: #222019;
+      --bg-card: #282520;
+      --text: #F0ECE5;
+      --text-2: #BCB6AE;
+      --text-3: #948E85;
+      --gold: #C9A87C;
+      --gold-dim: rgba(201, 168, 124, 0.18);
+      --gold-faint: rgba(201, 168, 124, 0.08);
+      --border: rgba(255, 255, 255, 0.10);
+      --shadow: 0 1px 3px rgba(0,0,0,0.2);
+      --shadow-hover: 0 8px 40px rgba(0,0,0,0.3);
+      --nav-bg: rgba(28, 26, 23, 0.92);
+      --motif: rgba(201, 168, 124, 0.03);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 15px;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background 0.5s ease, color 0.5s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .serif { font-family: 'Cormorant', Georgia, serif; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Signature motif: single refined chart ── */
+    .motif {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 0;
+      color: var(--motif);
+      font-size: 22vw;
+      font-family: serif;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      user-select: none;
+    }
+    .motif-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      width: 22vw;
+      height: 22vw;
+      max-width: 340px;
+      max-height: 340px;
+      border: 1px solid var(--motif);
+    }
+    .motif-grid span {
+      border: 1px solid var(--motif);
+    }
+    .motif-grid span:nth-child(6),
+    .motif-grid span:nth-child(7),
+    .motif-grid span:nth-child(10),
+    .motif-grid span:nth-child(11) {
+      border-color: transparent;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 18px 0;
+      background: var(--nav-bg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.5s;
+    }
+    nav .container { display: flex; align-items: center; justify-content: space-between; }
+    .logo {
+      font-family: 'Cormorant', serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+    .logo em { font-style: normal; color: var(--gold); font-weight: 600; }
+    .nav-right { display: flex; align-items: center; gap: 6px; }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      align-items: center;
+      margin-right: 8px;
+    }
+    .nav-links a {
+      color: var(--text-2);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      transition: color 0.3s;
+      padding: 8px 0;
+      display: inline-block;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      color: var(--gold) !important;
+      font-weight: 500 !important;
+    }
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--border);
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      color: var(--text-3);
+      font-size: 0.95rem;
+      transition: all 0.3s;
+    }
+    .theme-toggle:hover { color: var(--gold); border-color: var(--gold); }
+    [data-theme="light"] .t-light { display: none; }
+    [data-theme="dark"] .t-dark { display: none; }
+    .mobile-menu-btn {
+      display: none;
+      background: none; border: none;
+      color: var(--text-2); font-size: 1.4rem; cursor: pointer;
+      width: 44px; height: 44px;
+      align-items: center; justify-content: center;
+      padding: 0;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 80px;
+    }
+    .hero-inner {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .hero-label {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 32px;
+    }
+    .hero h1 {
+      font-family: 'Cormorant', serif;
+      font-size: clamp(2.8rem, 5.5vw, 4rem);
+      font-weight: 400;
+      line-height: 1.12;
+      margin-bottom: 28px;
+      letter-spacing: -0.01em;
+    }
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold);
+    }
+    .hero-sub {
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--text-2);
+      max-width: 460px;
+      margin: 0 auto 44px;
+      line-height: 1.8;
+    }
+    .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 13px 32px;
+      border-radius: 2px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: #FFF;
+    }
+    .btn-primary:hover {
+      background: var(--text);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-2);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+    .hero-channels {
+      margin-top: 56px;
+      display: flex; align-items: center; justify-content: center; gap: 16px;
+      color: var(--text-3);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+    }
+    .channels { display: flex; gap: 6px; }
+    .ch {
+      width: 30px; height: 30px; border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color 0.3s;
+    }
+    .ch:hover { border-color: var(--gold); }
+    .ch svg { width: 13px; height: 13px; fill: var(--text-3); }
+
+    /* ── Divider ── */
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      margin: 0 auto;
+      opacity: 0.4;
+    }
+
+    /* ── Sections ── */
+    section { padding: 100px 0; }
+    .section-label {
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Cormorant', serif;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 400;
+      line-height: 1.25;
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+    .section-desc {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--text-2);
+      max-width: 480px;
+      line-height: 1.75;
+    }
+    .section-header { text-align: center; margin-bottom: 64px; }
+    .section-header .section-desc { margin: 0 auto; }
+
+    /* ── Features ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .feature {
+      background: var(--bg);
+      padding: 44px 40px;
+      transition: background 0.3s;
+    }
+    .feature:hover { background: var(--bg-card); }
+    .feature-num {
+      font-family: 'Cormorant', serif;
+      font-size: 0.9rem;
+      color: var(--gold);
+      margin-bottom: 16px;
+      font-weight: 400;
+    }
+    .feature h3 {
+      font-family: 'Cormorant', serif;
+      font-size: 1.3rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+      letter-spacing: 0.01em;
+    }
+    .feature p {
+      font-size: 0.88rem;
+      color: var(--text-2);
+      line-height: 1.7;
+      font-weight: 400;
+    }
+    .feature a {
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--gold-dim);
+      transition: border-color 0.3s;
+    }
+    .feature a:hover { border-color: var(--gold); }
+
+    /* ── How it works ── */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 64px;
+    }
+    .step { text-align: center; }
+    .step-num {
+      font-family: 'Cormorant', serif;
+      font-size: 2.5rem;
+      font-weight: 400;
+      color: var(--gold);
+      margin-bottom: 20px;
+      line-height: 1;
+    }
+    .step h3 {
+      font-family: 'Cormorant', serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .step p { font-size: 0.88rem; color: var(--text-2); line-height: 1.7; font-weight: 400; }
+
+    /* ── Platforms ── */
+    .platforms-section { background: var(--bg-alt); transition: background 0.5s; }
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .platform {
+      background: var(--bg-alt);
+      padding: 44px 40px;
+      text-align: center;
+      transition: background 0.3s;
+    }
+    .platform:hover { background: var(--bg-card); }
+    .platform h3 {
+      font-family: 'Cormorant', serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+    .platform p { font-size: 0.88rem; color: var(--text-2); line-height: 1.7; font-weight: 400; }
+    .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 18px; }
+    .tag {
+      padding: 4px 10px;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold-dim);
+      font-weight: 500;
+    }
+
+    /* ── Quote ── */
+    .quote-section { text-align: center; padding: 80px 0; }
+    .quote {
+      font-family: 'Cormorant', serif;
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--text-2);
+      max-width: 580px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+    .quote-src {
+      margin-top: 20px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      color: var(--text-3);
+      font-style: normal;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── Pricing ── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .price-col {
+      background: var(--bg);
+      padding: 44px 32px;
+      text-align: center;
+      transition: background 0.3s;
+      position: relative;
+    }
+    .price-col:hover { background: var(--bg-card); }
+    .price-col.featured { background: var(--bg-card); }
+    .price-col.featured::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+    }
+    .price-col h3 {
+      font-family: 'Cormorant', serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .price-amount {
+      font-family: 'Cormorant', serif;
+      font-size: 2.2rem;
+      font-weight: 400;
+      color: var(--gold);
+      margin: 16px 0 4px;
+    }
+    .price-credits {
+      font-size: 0.68rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+    .price-col ul { list-style: none; margin: 0 0 24px; }
+    .price-col li {
+      padding: 6px 0;
+      font-size: 0.88rem;
+      color: var(--text-2);
+      font-weight: 400;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      text-align: center;
+      padding: 100px 0 80px;
+    }
+    .cta-inner {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .cta-inner h2 {
+      font-family: 'Cormorant', serif;
+      font-size: clamp(1.6rem, 2.5vw, 2rem);
+      font-weight: 400;
+      margin-bottom: 14px;
+    }
+    .cta-inner p {
+      font-size: 0.88rem;
+      color: var(--text-2);
+      font-weight: 400;
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+    .waitlist-form {
+      display: flex;
+      gap: 0;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+    .waitlist-form input {
+      flex: 1;
+      padding: 13px 18px;
+      border: 1px solid var(--border);
+      border-right: none;
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .waitlist-form input::placeholder { color: var(--text-3); }
+    .waitlist-form input:focus { border-color: var(--gold); }
+    .waitlist-form button {
+      padding: 13px 24px;
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: #FFF;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: background 0.3s;
+      white-space: nowrap;
+    }
+    .waitlist-form button:hover { background: var(--text); border-color: var(--text); }
+    .fine-print { margin-top: 16px; font-size: 0.68rem; color: var(--text-3); letter-spacing: 0.02em; }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 28px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-inner .logo { font-size: 1.1rem; }
+    .footer-copy { font-size: 0.68rem; color: var(--text-3); }
+    .footer-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .footer-links a {
+      color: var(--text-2);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      transition: color 0.3s;
+      padding: 8px 12px;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .container { padding: 0 20px; }
+      section { padding: 72px 0; }
+      .features-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; gap: 40px; }
+      .platform-grid { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: var(--nav-bg);
+        backdrop-filter: blur(24px);
+        padding: 24px 32px;
+        gap: 4px;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-links.open a { padding: 12px 0; }
+      .mobile-menu-btn { display: flex; }
+      .feature { padding: 32px 28px; }
+      .waitlist-form { flex-direction: column; }
+      .waitlist-form input { border-right: 1px solid var(--border); border-bottom: none; }
+      .motif-grid { width: 60vw; height: 60vw; }
+    }
+
+    /* ── Animation ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Signature motif -->
+  <div class="motif" aria-hidden="true">
+    <div class="motif-grid">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <nav>
+    <div class="container">
+      <a href="#" class="logo"><em>Parashar</em> AI</a>
+      <div class="nav-right">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how-it-works">Process</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#waitlist" class="nav-cta">Early Access</a></li>
+        </ul>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <span class="t-dark">&#9789;</span>
+          <span class="t-light">&#9788;</span>
+        </button>
+        <button class="mobile-menu-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+  </nav>
+
+  <noscript><style>.reveal{opacity:1;transform:none;}</style></noscript>
+
+  <main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <p class="hero-label">Vedic Intelligence</p>
+        <h1>Your Personal <em>Jyotish</em><br>Consultant, Always On</h1>
+        <p class="hero-sub">
+          Classical wisdom meets modern AI. Textbook-grounded readings
+          delivered through WhatsApp, Telegram, and voice — around the clock.
+        </p>
+        <div class="hero-actions">
+          <a href="#waitlist" class="btn btn-primary">Request Early Access</a>
+          <a href="#features" class="btn btn-ghost">Explore</a>
+        </div>
+        <div class="hero-channels">
+          <span>AVAILABLE ON</span>
+          <div class="channels" role="list" aria-label="Available channels">
+            <div class="ch" role="listitem" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.637l4.717-1.398A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.24 0-4.326-.7-6.04-1.893l-.42-.287-2.791.827.753-2.894-.305-.448A9.96 9.96 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+            </div>
+            <div class="ch" role="listitem" aria-label="Telegram">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.96 6.504-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.492-1.302.486-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            </div>
+            <div class="ch" role="listitem" aria-label="Voice">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Features -->
+  <section id="features">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">What We Offer</p>
+        <h2 class="section-title">Eight Ways to Clarity</h2>
+        <p class="section-desc">Every reading grounded in classical texts. Every insight traceable to its source.</p>
+      </div>
+      <div class="features-grid reveal">
+        <div class="feature">
+          <p class="feature-num">01</p>
+          <h3>Comprehensive Life Report</h3>
+          <p>A complete birth chart blueprint — career, relationships, health, wealth, and dasha timing. Delivered as a beautifully typeset PDF. <a href="#">View sample</a></p>
+        </div>
+        <div class="feature">
+          <p class="feature-num">02</p>
+          <h3>Varshaphal</h3>
+          <p>Month-by-month solar return analysis for the year ahead. Plan major decisions aligned with planetary themes.</p>
+        </div>
+        <div class="feature">
+          <p class="feature-num">03</p>
+          <h3>Numerology Report</h3>
+          <p>Name, birth date, and life path decoded through Vedic numerology. Patterns revealed, paths illuminated.</p>
+        </div>
+        <div class="feature">
+          <p class="feature-num">04</p>
+          <h3>Predictions &amp; Remedies</h3>
+          <p>Timing-based predictions paired with classical remedies — gemstones, mantras, rituals grounded in shastra.</p>
+        </div>
+        <div class="feature">
+          <p class="feature-num">05</p>
+          <h3>Astro Therapist</h3>
+          <p>Your personal Vedic counsellor on WhatsApp. Conversational, multi-turn guidance that deepens with every exchange.</p>
+        </div>
+        <div class="feature">
+          <p class="feature-num">06</p>
+          <h3>Muhurta Finder</h3>
+          <p>Find the most auspicious window for any undertaking — marriage, business launch, travel, property, or ceremony. Precision-timed to your chart.</p>
+        </div>
+        <div class="feature">
+          <p class="feature-num">07</p>
+          <h3>Ideal Partner Profile</h3>
+          <p>A detailed compatibility blueprint derived from your natal chart — temperament, values, timing, and the planetary signatures of your most harmonious match.</p>
+        </div>
+        <div class="feature">
+          <p class="feature-num">08</p>
+          <h3>Dual WhatsApp Platforms</h3>
+          <p>A Broadcast channel for daily insights and transit alerts. A Commerce bot for on-demand readings and credit management.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works" style="background:var(--bg-alt);transition:background 0.5s;">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Process</p>
+        <h2 class="section-title">Three Steps</h2>
+        <p class="section-desc">No app downloads. No appointments. Message us wherever you already are.</p>
+      </div>
+      <div class="steps reveal">
+        <div class="step">
+          <p class="step-num">1</p>
+          <h3>Share Your Details</h3>
+          <p>Send your birth date, time, and place via WhatsApp or Telegram. Or simply call our voice line.</p>
+        </div>
+        <div class="step">
+          <p class="step-num">2</p>
+          <h3>We Analyse</h3>
+          <p>Swiss Ephemeris computes precise positions. Our rules engine cross-references classical texts.</p>
+        </div>
+        <div class="step">
+          <p class="step-num">3</p>
+          <h3>Receive Guidance</h3>
+          <p>A typeset report or a natural conversation — your choice of how to explore the reading.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Platforms -->
+  <section class="platforms-section" id="platforms">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Platforms</p>
+        <h2 class="section-title">Two WhatsApp Experiences</h2>
+        <p class="section-desc">Purpose-built for different needs. One number, two modes.</p>
+      </div>
+      <div class="platform-grid reveal">
+        <div class="platform">
+          <h3>Broadcast</h3>
+          <p>Daily panchang, transit alerts, festival guidance, and curated insights — delivered to you.</p>
+          <div class="tags">
+            <span class="tag">Transits</span>
+            <span class="tag">Festivals</span>
+            <span class="tag">Muhurta</span>
+          </div>
+        </div>
+        <div class="platform">
+          <h3>Commerce</h3>
+          <p>Chat with our AI astrologer, order reports, and manage credits — all within one conversation.</p>
+          <div class="tags">
+            <span class="tag">AI Astrologer</span>
+            <span class="tag">Reports</span>
+            <span class="tag">Credits</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote -->
+  <section class="quote-section">
+    <div class="container reveal">
+      <div class="divider" style="margin-bottom:40px;"></div>
+      <blockquote class="quote">
+        Jyotisham Surya Adi Grahanam Bodhakam Shastram —
+        the science that reveals the influence of celestial bodies upon earthly existence.
+      </blockquote>
+      <p class="quote-src">Brihat Parashara Hora Shastra</p>
+      <div class="divider" style="margin-top:40px;"></div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Pricing</p>
+        <h2 class="section-title">Credit-Based. No Subscriptions.</h2>
+        <p class="section-desc">Purchase credits, spend them across any feature — reports, sessions, predictions.</p>
+      </div>
+      <div class="pricing-grid reveal">
+        <div class="price-col">
+          <h3>Starter</h3>
+          <div class="price-amount">&#8377;199</div>
+          <p class="price-credits">50 Credits</p>
+          <ul>
+            <li>Numerology report</li>
+            <li>Basic predictions</li>
+            <li>Muhurta finder</li>
+            <li>Therapist sessions</li>
+          </ul>
+          <a href="#waitlist" class="btn btn-ghost" style="width:100%;justify-content:center;">Begin</a>
+        </div>
+        <div class="price-col featured">
+          <h3>Essential</h3>
+          <div class="price-amount">&#8377;499</div>
+          <p class="price-credits">150 Credits</p>
+          <ul>
+            <li>Life Report &amp; Varshaphal</li>
+            <li>Predictions &amp; remedies</li>
+            <li>Ideal Partner Profile</li>
+            <li>Extended therapist sessions</li>
+          </ul>
+          <a href="#waitlist" class="btn btn-primary" style="width:100%;justify-content:center;">Join Waitlist</a>
+        </div>
+        <div class="price-col">
+          <h3>Premium</h3>
+          <div class="price-amount">&#8377;999</div>
+          <p class="price-credits">400 Credits</p>
+          <ul>
+            <li>Everything in Essential</li>
+            <li>Unlimited therapist access</li>
+            <li>Priority delivery</li>
+            <li>Bonus credits on renewal</li>
+          </ul>
+          <a href="#waitlist" class="btn btn-ghost" style="width:100%;justify-content:center;">Join Waitlist</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="waitlist">
+    <div class="container">
+      <div class="divider" style="margin-bottom:56px;"></div>
+      <div class="cta-inner reveal">
+        <p class="section-label">Early Access</p>
+        <h2>Be Among the First</h2>
+        <p>Limited founding memberships. We'll reach out when your place is ready.</p>
+        <form class="waitlist-form" id="waitlistForm">
+          <input type="email" placeholder="Your email" required aria-label="Email">
+          <button type="submit">Join</button>
+        </form>
+        <p class="fine-print">No spam. One email when we're ready for you.</p>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <a href="#" class="logo"><em>Parashar</em> AI</a>
+          <p class="footer-copy">&copy; 2026 Parashar AI</p>
+        </div>
+        <div class="footer-links">
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#platforms">Platforms</a>
+          <a href="mailto:hello@parashar.ai">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      var html = document.documentElement;
+      var saved = localStorage.getItem('parashar-theme');
+      if (saved) html.setAttribute('data-theme', saved);
+      document.getElementById('themeToggle').addEventListener('click', function(){
+        var next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        html.setAttribute('data-theme', next);
+        localStorage.setItem('parashar-theme', next);
+      });
+    })();
+
+    document.getElementById('menuBtn').addEventListener('click', function(){
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+    document.querySelectorAll('.nav-links a').forEach(function(a){
+      a.addEventListener('click', function(){ document.getElementById('navLinks').classList.remove('open'); });
+    });
+
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+    document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
+
+    document.getElementById('waitlistForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var btn = this.querySelector('button');
+      this.querySelector('input').value = '';
+      btn.textContent = 'Joined';
+      setTimeout(function(){ btn.textContent = 'Join'; }, 2500);
+    });
+  </script>
+</body>
+</html>
